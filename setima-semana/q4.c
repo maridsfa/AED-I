@@ -14,6 +14,7 @@ Arv *insereNo(int valor, Arv *raiz);
 void preOrdem(Arv *raiz);
 void posOrdem(Arv *raiz);
 int retornaAltura(Arv *raiz);
+void inOrdem(Arv *raiz);
 
 int main()
 {
@@ -24,6 +25,7 @@ int main()
 
     preOrdem(raiz);
     printf("\nAltura: %d\n", retornaAltura(raiz));
+    inOrdem(raiz);
 }
 
 Arv *criaNo(int valor)
@@ -78,6 +80,16 @@ void posOrdem(Arv *raiz) // printa a raiz por último
         preOrdem(raiz->esquerda);
         preOrdem(raiz->direita);
         printf("%d ", raiz->elemento);
+    }
+}
+
+void inOrdem(Arv *raiz) // printa a árvore em ordem crescente
+{
+    if (raiz != NULL)
+    {
+        preOrdem(raiz->esquerda);
+        printf("%d ", raiz->elemento);
+        preOrdem(raiz->direita);
     }
 }
 
